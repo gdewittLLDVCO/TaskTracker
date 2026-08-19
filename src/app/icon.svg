@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Longleaf pine-needle fan mark. Deep blue ground, gold needles (brand tokens). -->
+  <rect width="512" height="512" rx="110" fill="#2A3D4A"/>
+  <g stroke="#B8975A" stroke-width="18" stroke-linecap="round">
+    <line x1="256" y1="352" x2="256" y2="180"/>
+    <line x1="256" y1="352" x2="189" y2="202"/>
+    <line x1="256" y1="352" x2="323" y2="202"/>
+    <line x1="256" y1="352" x2="144" y2="252"/>
+    <line x1="256" y1="352" x2="368" y2="252"/>
+    <line x1="256" y1="352" x2="125" y2="309"/>
+    <line x1="256" y1="352" x2="387" y2="309"/>
+  </g>
+  <line x1="256" y1="352" x2="256" y2="410" stroke="#E8E4DE" stroke-width="18" stroke-linecap="round"/>
+</svg>

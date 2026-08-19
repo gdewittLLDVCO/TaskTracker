@@ -1,0 +1,163 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-baskerville), Georgia, serif;
+  --font-heading: var(--font-baskerville), Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  /* Longleaf extras */
+  --color-action: var(--action);
+  --color-gold: var(--gold);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-status-open: var(--status-open);
+  --color-status-open-bg: var(--status-open-bg);
+  --color-status-progress: var(--status-progress);
+  --color-status-progress-bg: var(--status-progress-bg);
+  --color-status-blocked: var(--status-blocked);
+  --color-status-blocked-bg: var(--status-blocked-bg);
+  --color-status-done: var(--status-done);
+  --color-status-done-bg: var(--status-done-bg);
+  --shadow-card: var(--shadow-card);
+  --shadow-sheet: var(--shadow-sheet);
+  --animate-fade-slide-in: fade-slide-in 200ms ease-out;
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/*
+ * Softened Longleaf theme. Raw brand palette (from @longleaf/ui tokens.ts) feeds a
+ * semantic layer mapped onto shadcn's token names. Light mode only for v1 — the
+ * external brand's no-radius/no-shadow rule is deliberately relaxed here.
+ */
+:root {
+  /* raw Longleaf palette */
+  --longleaf-deep-blue: #2a3d4a;
+  --longleaf-coastal: #4a6b7a;
+  --longleaf-driftwood: #3a3632;
+  --longleaf-oyster: #6b6054;
+  --longleaf-gold: #b8975a;
+  --longleaf-light-sand: #fafaf8;
+  --longleaf-sand: #e8e4de;
+  --longleaf-deep-green: #2e3d2a;
+  --longleaf-sage: #7a8c73;
+
+  --background: var(--longleaf-light-sand);
+  --foreground: var(--longleaf-driftwood);
+  --card: #ffffff;
+  --card-foreground: var(--longleaf-driftwood);
+  --popover: #ffffff;
+  --popover-foreground: var(--longleaf-driftwood);
+  --primary: var(--longleaf-deep-blue);
+  --primary-foreground: var(--longleaf-light-sand);
+  --secondary: #f1eee9;
+  --secondary-foreground: var(--longleaf-driftwood);
+  --muted: #f4f2ee;
+  --muted-foreground: var(--longleaf-oyster);
+  --accent: #f1eee9;
+  --accent-foreground: var(--longleaf-driftwood);
+  --destructive: #9c5548;
+  --border: var(--longleaf-sand);
+  --input: var(--longleaf-sand);
+  --ring: var(--longleaf-gold);
+  --chart-1: var(--longleaf-coastal);
+  --chart-2: var(--longleaf-gold);
+  --chart-3: var(--longleaf-sage);
+  --chart-4: var(--longleaf-deep-green);
+  --chart-5: var(--longleaf-oyster);
+  --radius: 0.75rem;
+  --sidebar: var(--longleaf-light-sand);
+  --sidebar-foreground: var(--longleaf-driftwood);
+  --sidebar-primary: var(--longleaf-deep-blue);
+  --sidebar-primary-foreground: var(--longleaf-light-sand);
+  --sidebar-accent: #f1eee9;
+  --sidebar-accent-foreground: var(--longleaf-driftwood);
+  --sidebar-border: var(--longleaf-sand);
+  --sidebar-ring: var(--longleaf-gold);
+
+  /* Longleaf semantic extras */
+  --action: var(--longleaf-coastal); /* links, secondary actions */
+  --gold: var(--longleaf-gold); /* current-goal marker, sparing accents */
+  --surface-sunken: #f4f2ee; /* wells: folder chips, audio player */
+
+  /* quiet task-status colors — desaturated, warm-shifted */
+  --status-open: #8a8378;
+  --status-open-bg: #f1eee9;
+  --status-progress: #8a6f3c;
+  --status-progress-bg: #f5eedf;
+  --status-blocked: #9c5548;
+  --status-blocked-bg: #f5e8e4;
+  --status-done: #55684d;
+  --status-done-bg: #ebf0e7;
+
+  /* warm driftwood-tinted shadows — softer than pure black */
+  --shadow-card: 0 1px 2px rgb(58 54 50 / 0.05), 0 4px 16px rgb(58 54 50 / 0.05);
+  --shadow-sheet: 0 -8px 32px rgb(58 54 50 / 0.1);
+}
+
+@keyframes fade-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+    font-weight: 350;
+  }
+  strong,
+  b {
+    font-weight: 500; /* brand rule: emphasis is medium, never bold-700 */
+  }
+}

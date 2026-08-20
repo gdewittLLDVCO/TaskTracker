@@ -1,8 +1,8 @@
 /**
- * Idempotent seed: creates the two users (from SEED_* env vars), the
- * "2151 SC 61" project with its outstanding items, and two example projects
- * in other phases. Folders + notes docs come from the on_project_created
- * trigger — this script checking they exist doubles as a trigger test.
+ * Idempotent seed: creates the two users (from SEED_* env vars) and the
+ * "2151 SC 61" project with its outstanding items. Folders + notes docs come
+ * from the on_project_created trigger — this script checking they exist
+ * doubles as a trigger test.
  *
  * Run:  npm run seed   (needs .env.local with SUPABASE_SERVICE_ROLE_KEY + SEED_*)
  */
@@ -218,40 +218,8 @@ async function main() {
   ]);
   await verifyDefaults(sc61, "2151 SC 61");
 
-  // Example pipeline filler — rename or delete these in the app.
-  const foxfield = await ensureProject(
-    "Foxfield Lot 14",
-    { phase: "due_diligence", status_summary: "Example project — replace with a real one" },
-    joshId,
-  );
-  const foxfieldGoal = await ensureCurrentGoal(
-    foxfield,
-    "Complete due diligence",
-    joshId,
-  );
-  await ensureTasks(foxfield, foxfieldGoal, joshId, [
-    "Order Phase I environmental",
-    "Review title commitment",
-    "Confirm sewer availability",
-  ]);
-  await verifyDefaults(foxfield, "Foxfield Lot 14");
-
-  const sandpiper = await ensureProject(
-    "Sandpiper Cottages",
-    { phase: "under_construction", status_summary: "Example project — replace with a real one" },
-    grantId,
-  );
-  const sandpiperGoal = await ensureCurrentGoal(
-    sandpiper,
-    "Dry-in both units",
-    grantId,
-  );
-  await ensureTasks(sandpiper, sandpiperGoal, grantId, [
-    "Schedule framing inspection",
-    "Order windows & exterior doors",
-    "Roofing sub confirmed",
-  ]);
-  await verifyDefaults(sandpiper, "Sandpiper Cottages");
+  // joshId is used when future seed data should belong to Josh.
+  void joshId;
 
   console.log("\nSeed complete.");
 }

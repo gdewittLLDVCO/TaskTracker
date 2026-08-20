@@ -49,7 +49,7 @@ Schema lives in [`supabase/migrations/`](supabase/migrations/) and is the only w
 npx supabase login                      # one-time, opens browser
 npx supabase link --project-ref <ref>   # <ref> from the project's dashboard URL
 npx supabase db push                    # apply all pending migrations
-npm run seed                            # users + 2151 SC 61 + example projects (idempotent)
+npm run seed                            # users + the 2151 SC 61 project (idempotent)
 npx tsx scripts/check-rls.ts            # prove anon users can read/write nothing
 ```
 
@@ -90,7 +90,7 @@ No migration needed:
 |---|---|
 | `npm run dev` / `build` / `start` | Next.js |
 | `npm run typecheck` / `lint` | CI checks |
-| `npm run seed` | Seed users + projects (idempotent, local only) |
+| `npm run seed` | Seed users + the 2151 SC 61 project (idempotent, local only) |
 | `npm run icons` | Regenerate PWA icons from `public/brand/mark.svg` |
 | `npx tsx scripts/check-rls.ts` | RLS smoke test |
 | `npx tsx scripts/dev-login.ts <who>` | Print a one-time sign-in link |

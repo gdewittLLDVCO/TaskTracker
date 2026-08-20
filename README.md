@@ -1,36 +1,98 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Longleaf Tracker
 
-## Getting Started
+Internal deal tracker for Longleaf Development — shared project checklists, deal
+files, live notes, and voice updates for a two-person team. Mobile-first, invite-only.
 
-First, run the development server:
+**Stack:** Next.js (App Router, TypeScript) on Vercel · Supabase (Postgres, Auth,
+Storage, Realtime) · Tailwind CSS + shadcn/ui · OpenAI Whisper for voice transcription.
+
+> The app name is a working title. To rename it, edit `APP_NAME` in
+> [`src/lib/config.ts`](src/lib/config.ts) — the manifest, header, and metadata all read from it.
+
+## Local setup
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+copy .env.example .env.local   # then fill in every value (see comments in the file)
+npm run dev                    # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Without a filled `.env.local` the app throws a "Supabase env vars missing" error on
+purpose — there is no offline mode.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Supabase (one-time project setup)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Create a project at [supabase.com](https://supabase.com/dashboard) (free tier, region `us-east-1`
+   — closest to Charleston/Miami). Save the database password.
+2. Copy the Project URL and anon key (Project Settings → API) and the
+   `service_role` key into `.env.local`.
+3. **Disable signups:** Authentication → Sign In / Up → turn OFF "Allow new users
+   to sign up". This app is invite-only; users are created by the seed script or
+   by admin invite.
+4. **Auth URLs:** Authentication → URL Configuration → set Site URL to the
+   production URL; add `http://localhost:3000/**` and the Vercel preview wildcard
+   to Additional Redirect URLs.
+5. **Email OTP codes:** Authentication → Email Templates → "Magic Link": make the
+   body include the 6-digit `{{ .Token }}` code (keep the `{{ .ConfirmationURL }}`
+   link too — desktop uses it). The login page's "Email me a code" flow depends on
+   `{{ .Token }}` being in the email.
+6. **Custom SMTP (do this early):** Supabase's built-in email allows only a couple
+   of messages per hour. Create a free [Resend](https://resend.com) account and plug
+   it into Authentication → SMTP Settings.
 
-## Learn More
+## Database: migrations + seed
 
-To learn more about Next.js, take a look at the following resources:
+Schema lives in [`supabase/migrations/`](supabase/migrations/) and is the only way schema changes happen
+(the dashboard SQL editor is for reading, not writing).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npx supabase login                      # one-time, opens browser
+npx supabase link --project-ref <ref>   # <ref> from the project's dashboard URL
+npx supabase db push                    # apply all pending migrations
+npm run seed                            # users + 2151 SC 61 + example projects (idempotent)
+npx tsx scripts/check-rls.ts            # prove anon users can read/write nothing
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+After any schema change, regenerate types:
 
-## Deploy on Vercel
+```bash
+npx supabase gen types typescript --linked > src/lib/database.types.ts
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Dev sign-in without email (bypasses SMTP limits):
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npx tsx scripts/dev-login.ts grant   # prints a one-time sign-in link
+```
+
+## Deploy (Vercel)
+
+1. Push this repo to GitHub and import it in Vercel (framework auto-detects).
+2. Add env vars in Vercel → Settings → Environment Variables:
+   `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`,
+   `NEXT_PUBLIC_SITE_URL` (the production URL), `SUPABASE_SERVICE_ROLE_KEY`,
+   `OPENAI_API_KEY`. **Never** add the `SEED_*` vars to Vercel.
+3. Push to `main` = production deploy. Every PR gets a preview URL.
+
+## Inviting a future teammate
+
+No migration needed:
+
+1. Supabase Dashboard → Authentication → Users → "Invite user" (their email).
+2. They open the invite email, set a password, and immediately see everything —
+   a profile row is auto-created and all access policies key off membership.
+3. Optionally set their display name/role:
+   `update profiles set full_name = '...', role = 'associate' where id = '<their id>';`
+
+## Scripts
+
+| Command | What |
+|---|---|
+| `npm run dev` / `build` / `start` | Next.js |
+| `npm run typecheck` / `lint` | CI checks |
+| `npm run seed` | Seed users + projects (idempotent, local only) |
+| `npm run icons` | Regenerate PWA icons from `public/brand/mark.svg` |
+| `npx tsx scripts/check-rls.ts` | RLS smoke test |
+| `npx tsx scripts/dev-login.ts <who>` | Print a one-time sign-in link |
+
+See [`docs/OPERATIONS.md`](docs/OPERATIONS.md) for renaming the app, adding phases, costs, and backups.
